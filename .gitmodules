@@ -1,3 +1,3 @@
 [submodule "themes/loficode"]
 	path = themes/loficode
-	url = git://github.com/raisingpixels/loficode-hugo-theme.git
+	url = https://github.com/raisingpixels/loficode-hugo-theme.git
