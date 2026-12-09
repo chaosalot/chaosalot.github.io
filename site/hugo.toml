@@ -1,7 +1,7 @@
-baseURL = "https://example.com"
+baseURL = "https://chaosalot.github.io/"
 languageCode = "en-us"
 title = "Kelsey Lumsden"
-theme = "loficode"
+# Layouts and assets are local; no external theme is needed.
 
 # Enable emoji support
 enableEmoji = true
@@ -37,17 +37,30 @@ enableEmoji = true
     name = "Kelsey Lumsden"
     image = "images/Computer cat theme lofi.gif"
 
-  # Social links - Supported platforms: github, twitter, linkedin, email, mastodon, youtube, instagram, facebook
-  [params.social]
-    github = "https://https://github.com/chaosalot"
-    # twitter = "https://twitter.com/example"
-    linkedin = "https://linkedin.com/in/kelsey-lumsden"
-    calendly = "https://calendly.com/lumsden-kelsey"
-    email = "lumsden.kelsey@gmail.com"
-    # mastodon = "https://mastodon.social/@example"
-    # youtube = "https://youtube.com/@example"
-    # instagram = "https://www.instagram.com/chaos.a.lot_or_a.little/"
-    # facebook = "https://facebook.com/example"
+  # Homepage links appear in this order. Any label and URL are supported.
+  # symbol is optional; newTab defaults to false.
+  [[params.homeLinks]]
+    label = "GitHub"
+    url = "https://github.com/chaosalot"
+    symbol = "GH"
+    newTab = true
+
+  [[params.homeLinks]]
+    label = "LinkedIn"
+    url = "https://linkedin.com/in/kelsey-lumsden"
+    symbol = "in"
+    newTab = true
+
+  [[params.homeLinks]]
+    label = "Calendly"
+    url = "https://calendly.com/lumsden-kelsey"
+    symbol = "▦"
+    newTab = true
+
+  [[params.homeLinks]]
+    label = "Email"
+    url = "mailto:lumsden.kelsey@gmail.com"
+    symbol = "@"
 
 # Main navigation menu
 [[menu.main]]

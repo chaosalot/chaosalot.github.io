@@ -1,0 +1,13 @@
+{{ with .Site.Params.homeLinks }}
+<div class="social-links">
+  {{ range . }}
+  <a href="{{ .url | relURL }}"
+     class="social-link home-link"
+     title="{{ .label }}"
+     {{ if .newTab }}target="_blank" rel="noopener noreferrer"{{ end }}>
+    {{ with .symbol }}<span class="social-icon" aria-hidden="true">{{ . }}</span>{{ end }}
+    <span class="home-link-label">{{ .label }}</span>
+  </a>
+  {{ end }}
+</div>
+{{ end }}

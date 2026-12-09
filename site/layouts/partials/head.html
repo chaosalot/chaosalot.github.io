@@ -1,0 +1,61 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>
+  {{ if .IsHome }}{{ .Site.Title }} - {{ .Site.Params.tagline }}{{ else }}{{
+  .Title }} - {{ .Site.Title }}{{ end }}
+</title>
+
+<!-- Meta Description -->
+{{ if .Description }}
+<meta name="description" content="{{ .Description }}" />
+{{ else if .IsHome }}
+<meta name="description" content="{{ .Site.Params.description }}" />
+{{ else }}
+<meta name="description" content="{{ .Summary | truncate 160 }}" />
+{{ end }}
+
+<!-- Open Graph -->
+<meta
+  property="og:title"
+  content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}"
+/>
+<meta
+  property="og:description"
+  content="{{ if .Description }}{{ .Description }}{{ else if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Summary | truncate 160 }}{{ end }}"
+/>
+<meta
+  property="og:type"
+  content="{{ if .IsPage }}article{{ else }}website{{ end }}"
+/>
+<meta property="og:url" content="{{ .Permalink }}" />
+<link rel="canonical" href="{{ .Permalink }}" />
+<meta property="og:site_name" content="{{ .Site.Title }}" />
+{{ with .Site.Params.image }}
+<meta property="og:image" content="{{ . | absURL }}" />
+<meta name="twitter:image" content="{{ . | absURL }}" />
+{{ end }}
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta
+  name="twitter:title"
+  content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}"
+/>
+<meta
+  name="twitter:description"
+  content="{{ if .Description }}{{ .Description }}{{ else if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Summary | truncate 160 }}{{ end }}"
+/>
+
+<!-- Styles -->
+<link rel="stylesheet" href="{{ "css/style.css" | absLangURL }}">
+
+<link rel="stylesheet" href="{{ "css/custom.css" | absLangURL }}">
+
+<!-- RSS -->
+{{ range .AlternativeOutputFormats -}}
+<link
+  rel="{{ .Rel }}"
+  type="{{ .MediaType.Type }}"
+  href="{{ .Permalink | safeURL }}"
+/>
+{{ end -}}

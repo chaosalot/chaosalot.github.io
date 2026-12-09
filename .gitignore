@@ -1,0 +1,4 @@
+# Hugo generates these locally and in CI.
+/site/public/
+/site/resources/
+/site/.hugo_build.lock
